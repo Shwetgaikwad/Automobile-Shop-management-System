@@ -1,0 +1,44 @@
+<!-- resources/views/admin/categories/index.blade.php -->
+
+@extends('layouts.app')
+
+@section('content')
+    <div class="container">
+        <h2>Categories</h2>
+
+        <!-- Success message -->
+        @if (session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        <!-- Table to display categories -->
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($categories as $category)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $category->category_name }}</td>
+                        <td>{{ $category->description }}</td>
+                        <td>{{ ucfirst($category->status) }}</td>
+                        <td>
+                            <!-- Add actions like Edit or Delete -->
+                            <a href="#" class="btn btn-primary btn-sm">Edit</a>
+                            <a href="#" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+@endsection
